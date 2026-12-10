@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="何も手を加えずに Mac で実行すると、通信と映像の 2 か所で止まる">
+<title>何も手を加えずに Mac で実行すると、通信と映像の 2 か所で止まる</title>
+<defs><marker id="arrow-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2328"/></marker></defs>
+<rect x="1" y="1" width="958" height="398" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="30" y="40" width="290" height="320" rx="14" fill="#f3f4f6" fill-opacity="0.45" stroke="#8b949e" stroke-width="2"/>
+<text x="46" y="62" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">Mac 上で実行した iOS アプリ</text>
+<rect x="60" y="95" width="230" height="80" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2"/>
+<text x="175.0" y="123.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">Sony のランタイム</text>
+<text x="175.0" y="148.5" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="central">（公式のまま）</text>
+<rect x="60" y="240" width="230" height="80" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2"/>
+<text x="175.0" y="280.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">Unity アプリ</text>
+<line x1="175" y1="240" x2="175" y2="177" stroke="#1f2328" stroke-width="2.5" marker-end="url(#arrow-1f2328)"/>
+<rect x="780" y="95" width="150" height="225" rx="10" fill="#fff4d6" stroke="#b8860b" stroke-width="2"/>
+<text x="855.0" y="207.5" font-size="22" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#5c4300" text-anchor="middle" dominant-baseline="central">ELF-MN1</text>
+<text x="555" y="87" font-size="19" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">① ELF-MN1 と通信する</text>
+<line x1="290" y1="135" x2="420" y2="135" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="690" y1="135" x2="768" y2="135" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M780 135 l-12 -6 v12 z" fill="#c0392b"/>
+<rect x="420" y="109" width="270" height="52" rx="10" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="555.0" y="135.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#7b241c" text-anchor="middle" dominant-baseline="central">✕ 外部アクセサリが見えない</text>
+<text x="555" y="232" font-size="19" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">② 立体映像を表示する</text>
+<line x1="290" y1="280" x2="420" y2="280" stroke="#c0392b" stroke-width="2.5"/>
+<line x1="690" y1="280" x2="768" y2="280" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M780 280 l-12 -6 v12 z" fill="#c0392b"/>
+<rect x="420" y="254" width="270" height="52" rx="10" fill="#fde8e8" stroke="#c0392b" stroke-width="2"/>
+<text x="555.0" y="280.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#7b241c" text-anchor="middle" dominant-baseline="central">✕ 外部ディスプレイが見えない</text>
+</svg>

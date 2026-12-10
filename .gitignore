@@ -1,0 +1,21 @@
+build/
+*.local
+*.local.json
+.DS_Store
+
+# Sony の SDK はリポジトリに入れない（各自で入手する）
+SRDisplayUnityPlugin/
+SRDisplayUnityPlugin.meta
+*.unitypackage
+*.msi
+*.apk
+*.a
+*.aar
+*.dll
+*.xcframework/
+
+# Unity のプロジェクトをリポジトリの中に作ったとき
+Library/
+Temp/
+Logs/
+UserSettings/

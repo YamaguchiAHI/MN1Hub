@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-label="MN1Bridge と MN1Hub を加えた構成">
+<title>MN1Bridge と MN1Hub を加えた構成</title>
+<defs><marker id="arrow-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2328"/></marker></defs>
+<rect x="1" y="1" width="958" height="638" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="30" y="30" width="400" height="400" rx="14" fill="#f3f4f6" fill-opacity="0.45" stroke="#8b949e" stroke-width="2"/>
+<text x="46" y="52" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">Unity アプリ（Mac 上で実行）</text>
+<rect x="70" y="75" width="320" height="70" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2"/>
+<text x="230.0" y="110.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">アプリ本体</text>
+<rect x="70" y="185" width="320" height="80" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2"/>
+<text x="230.0" y="213.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">Sony のランタイム</text>
+<text x="230.0" y="238.5" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="central">公式のまま</text>
+<rect x="70" y="305" width="320" height="100" rx="10" fill="#e3eefc" stroke="#2e6fd0" stroke-width="2"/>
+<text x="230.0" y="331.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#17335f" text-anchor="middle" dominant-baseline="central">MN1Bridge</text>
+<text x="230.0" y="356.5" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#17335f" text-anchor="middle" dominant-baseline="central">通信を MN1Hub に転送</text>
+<text x="230.0" y="380.5" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#17335f" text-anchor="middle" dominant-baseline="central">仮想の外部ディスプレイを追加</text>
+<line x1="230" y1="145" x2="230" y2="183" stroke="#1f2328" stroke-width="2.5" marker-end="url(#arrow-1f2328)"/>
+<line x1="230" y1="265" x2="230" y2="303" stroke="#1f2328" stroke-width="2.5" marker-end="url(#arrow-1f2328)"/>
+<rect x="690" y="75" width="240" height="70" rx="10" fill="#f3f4f6" stroke="#8b949e" stroke-width="2"/>
+<text x="810.0" y="110.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">メインディスプレイ</text>
+<rect x="670" y="280" width="280" height="330" rx="14" fill="#fff4d6" fill-opacity="0.45" stroke="#b8860b" stroke-width="2"/>
+<text x="686" y="302" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#5c4300" text-anchor="start" dominant-baseline="central">ELF-MN1</text>
+<rect x="690" y="325" width="240" height="70" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2"/>
+<text x="810.0" y="360.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">画面</text>
+<rect x="690" y="515" width="240" height="70" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2"/>
+<text x="810.0" y="550.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">本体（USB）</text>
+<rect x="30" y="480" width="590" height="130" rx="14" fill="#e6f5e8" fill-opacity="0.45" stroke="#2f8f46" stroke-width="2"/>
+<text x="46" y="502" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#17401f" text-anchor="start" dominant-baseline="central">MN1Hub（Mac アプリ）</text>
+<rect x="55" y="525" width="220" height="64" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2"/>
+<text x="165.0" y="557.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">接続相手の確認</text>
+<rect x="335" y="525" width="260" height="64" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2"/>
+<text x="465.0" y="557.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">中継サーバー</text>
+<line x1="275" y1="557" x2="333" y2="557" stroke="#1f2328" stroke-width="2.5" marker-end="url(#arrow-1f2328)"/>
+<line x1="390" y1="110" x2="688" y2="110" stroke="#1f2328" stroke-width="2.5" marker-end="url(#arrow-1f2328)"/>
+<rect x="472.5" y="97.5" width="135.0" height="25" rx="4" fill="#ffffff"/>
+<text x="540" y="110" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="central">設定などの画面</text>
+<line x1="390" y1="360" x2="688" y2="360" stroke="#1f2328" stroke-width="2.5" marker-end="url(#arrow-1f2328)"/>
+<rect x="486.695" y="347.5" width="106.61" height="25" rx="4" fill="#ffffff"/>
+<text x="540" y="360" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#17335f" text-anchor="middle" dominant-baseline="central">② 立体映像</text>
+<line x1="255" y1="405" x2="255" y2="523" stroke="#1f2328" stroke-width="2.5" marker-end="url(#arrow-1f2328)"/>
+<rect x="264" y="442.5" width="254.51000000000002" height="25" rx="4" fill="#ffffff"/>
+<text x="272" y="455" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#17335f" text-anchor="start" dominant-baseline="central">① 通信（127.0.0.1:47231）</text>
+<line x1="595" y1="557" x2="688" y2="557" stroke="#1f2328" stroke-width="2.5" marker-end="url(#arrow-1f2328)"/>
+<rect x="620.21" y="522.5" width="45.58" height="25" rx="4" fill="#ffffff"/>
+<text x="643" y="535" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="central">USB</text>
+</svg>

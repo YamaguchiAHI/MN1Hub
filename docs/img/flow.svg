@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760" width="960" height="760" role="img" aria-label="準備から起動までの 7 つの手順">
+<title>準備から起動までの 7 つの手順</title>
+<defs><marker id="arrow-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2328"/></marker></defs>
+<rect x="1" y="1" width="958" height="758" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<rect x="24" y="28" width="124" height="148" rx="10" fill="#f3f4f6" stroke="#8b949e" stroke-width="2"/>
+<text x="86" y="102.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">準備</text>
+<rect x="24" y="184" width="124" height="226" rx="10" fill="#e3eefc" stroke="#2e6fd0" stroke-width="2"/>
+<text x="86" y="297.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#17335f" text-anchor="middle" dominant-baseline="central">Unity</text>
+<rect x="24" y="418" width="124" height="148" rx="10" fill="#e6f5e8" stroke="#2f8f46" stroke-width="2"/>
+<text x="86" y="492.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#17401f" text-anchor="middle" dominant-baseline="central">MN1Hub</text>
+<circle cx="196" cy="63.0" r="21" fill="#8b949e"/>
+<text x="196" y="63.0" font-size="21" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">1</text>
+<text x="236" y="49.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">必要なものをそろえる</text>
+<text x="236" y="78.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#59636e" text-anchor="start" dominant-baseline="central">Xcode に Apple ID を登録、Unity、Rosetta 2、Sony のプラグイン</text>
+<line x1="196" y1="84.0" x2="196" y2="120.0" stroke="#8b949e" stroke-width="2.5"/>
+<circle cx="196" cy="141.0" r="21" fill="#8b949e"/>
+<text x="196" y="141.0" font-size="21" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">2</text>
+<text x="236" y="127.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">MN1Hub をビルドして起動する</text>
+<text x="236" y="156.0" font-size="17" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="400" fill="#59636e" text-anchor="start" dominant-baseline="central">tools/mn1hub.sh --run</text>
+<line x1="196" y1="162.0" x2="196" y2="198.0" stroke="#8b949e" stroke-width="2.5"/>
+<circle cx="196" cy="219.0" r="21" fill="#2e6fd0"/>
+<text x="196" y="219.0" font-size="21" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">3</text>
+<text x="236" y="205.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">Unity プロジェクトを用意する</text>
+<text x="236" y="234.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#59636e" text-anchor="start" dominant-baseline="central">Sony のプラグインをインポートし、シーンに Prefab を配置</text>
+<line x1="196" y1="240.0" x2="196" y2="276.0" stroke="#8b949e" stroke-width="2.5"/>
+<circle cx="196" cy="297.0" r="21" fill="#2e6fd0"/>
+<text x="196" y="297.0" font-size="21" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">4</text>
+<text x="236" y="283.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">MN1Bridge を追加する</text>
+<text x="236" y="312.0" font-size="17" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="400" fill="#59636e" text-anchor="start" dominant-baseline="central">tools/install_unity_plugin.sh</text>
+<line x1="196" y1="318.0" x2="196" y2="354.0" stroke="#8b949e" stroke-width="2.5"/>
+<circle cx="196" cy="375.0" r="21" fill="#2e6fd0"/>
+<text x="196" y="375.0" font-size="21" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">5</text>
+<text x="236" y="361.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">iOS 向けにビルドしてチェックする</text>
+<text x="236" y="390.0" font-size="17" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-weight="400" fill="#59636e" text-anchor="start" dominant-baseline="central">tools/unity_ios.sh build</text>
+<line x1="196" y1="396.0" x2="196" y2="432.0" stroke="#8b949e" stroke-width="2.5"/>
+<circle cx="196" cy="453.0" r="21" fill="#2f8f46"/>
+<text x="196" y="453.0" font-size="21" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="236" y="439.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">アプリを登録して「インストール」を押す</text>
+<text x="236" y="468.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#59636e" text-anchor="start" dominant-baseline="central">Xcode がビルドして Mac にインストール（初回は数分）</text>
+<line x1="196" y1="474.0" x2="196" y2="510.0" stroke="#8b949e" stroke-width="2.5"/>
+<circle cx="196" cy="531.0" r="21" fill="#2f8f46"/>
+<text x="196" y="531.0" font-size="21" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">7</text>
+<text x="236" y="517.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">「起動」を押す</text>
+<text x="236" y="546.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#59636e" text-anchor="start" dominant-baseline="central">立体映像が ELF-MN1 に表示される</text>
+<text x="236" y="596" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#1f2328" text-anchor="start" dominant-baseline="central">アプリを修正したら、手順 5 からやり直す</text>
+<rect x="24" y="630" width="912" height="92" rx="10" fill="#ffffff" stroke="#8b949e" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="48" y="658" font-size="19" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="start" dominant-baseline="central">補足：無料の Apple ID で署名した場合</text>
+<text x="48" y="692" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#59636e" text-anchor="start" dominant-baseline="central">署名の期限が 7 日しかないため、期限まで 2 日を切ると MN1Hub が自動で再インストールする</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="2 画面構成：設定画面はメインディスプレイ、立体映像は ELF-MN1">
+<title>2 画面構成：設定画面はメインディスプレイ、立体映像は ELF-MN1</title>
+<defs><marker id="arrow-1f2328" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1f2328"/></marker></defs>
+<rect x="1" y="1" width="958" height="418" rx="12" fill="#ffffff" stroke="#d1d9e0"/>
+<text x="225" y="40" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">メインディスプレイ</text>
+<rect x="40" y="70" width="370" height="230" rx="10" fill="#f3f4f6" stroke="#8b949e" stroke-width="2"/>
+<rect x="85" y="105" width="280" height="160" rx="10" fill="#e3eefc" stroke="#2e6fd0" stroke-width="2"/>
+<text x="225.0" y="161.0" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#17335f" text-anchor="middle" dominant-baseline="central">アプリのウィンドウ</text>
+<text x="225.0" y="186.5" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#17335f" text-anchor="middle" dominant-baseline="central">設定やメニュー</text>
+<text x="225.0" y="210.5" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#17335f" text-anchor="middle" dominant-baseline="central">Unity の Display 0</text>
+<text x="225" y="335" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="central">マウスとキーボードで操作する</text>
+<text x="690" y="40" font-size="20" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">ELF-MN1</text>
+<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#eceff2"/><line x1="0" y1="0" x2="0" y2="10" stroke="#c9d1d9" stroke-width="4"/></pattern></defs>
+<rect x="480" y="70" width="420" height="236" rx="10" fill="url(#hatch)" stroke="#8b949e" stroke-width="2"/>
+<rect x="630.9" y="70" width="118.1" height="236" fill="#fff4d6" stroke="#b8860b" stroke-width="2.5"/>
+<text x="690.0" y="174.0" font-size="19" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#5c4300" text-anchor="middle" dominant-baseline="central">立体映像</text>
+<text x="690.0" y="202.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#5c4300" text-anchor="middle" dominant-baseline="central">Display 1</text>
+<text x="555.46875" y="188.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#59636e" text-anchor="middle" dominant-baseline="central">映らない</text>
+<text x="824.53125" y="188.0" font-size="17" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#59636e" text-anchor="middle" dominant-baseline="central">映らない</text>
+<text x="690" y="335" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="central">Mac からは 3840×2160 のディスプレイに見える</text>
+<text x="690" y="365" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="600" fill="#1f2328" text-anchor="middle" dominant-baseline="central">実際に映るのは中央の 1080×2160 だけ</text>
+<text x="690" y="395" font-size="18" font-family="-apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif" font-weight="400" fill="#1f2328" text-anchor="middle" dominant-baseline="central">マウス操作は受け付けない</text>
+</svg>

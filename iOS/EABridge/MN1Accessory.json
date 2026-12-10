@@ -1,0 +1,15 @@
+{
+  "placeholder": true,
+  "name": "ELF-MN1",
+  "manufacturer": "Sony",
+  "modelNumber": "ELF-MN1",
+  "serialNumber": "TODO",
+  "firmwareRevision": "TODO",
+  "hardwareRevision": "TODO",
+  "protocolStrings": ["jp.co.sony.srd"],
+  "bridgeHost": "127.0.0.1",
+  "bridgePort": 47231,
+  "displayWidth": 3840,
+  "displayHeight": 2160,
+  "redirectExternalWindows": true
+}
