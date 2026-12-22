@@ -24,9 +24,8 @@ func screens() -> [ScreenInfo] {
         let id = CGDirectDisplayID(number.uint32Value)
         let mode = CGDisplayCopyDisplayMode(id)
         let name = screen.localizedName
-        // 見分け方：名前、または EDID の製造者 "SNY" の外部ディスプレイ
-        let sony = CGDisplayVendorNumber(id) == 0x4DD9 && CGDisplayIsBuiltin(id) == 0
-        let mn1 = name.localizedCaseInsensitiveContains("SR Display") || name.localizedCaseInsensitiveContains("ELF-MN") || sony
+        // 見分け方：名前（実機は「SR Display MN」）。製造者だけでは、Sony のテレビやモニターと区別できない
+        let mn1 = name.localizedCaseInsensitiveContains("SR Display") || name.localizedCaseInsensitiveContains("ELF-MN")
         return ScreenInfo(screen: screen, id: id, pixels: (mode?.pixelWidth ?? 0, mode?.pixelHeight ?? 0), looksLikeMN1: mn1)
     }
 }
@@ -72,12 +71,16 @@ app.setActivationPolicy(.regular)
 final class KeyWindow: NSWindow {
     override var canBecomeKey: Bool { true }
     override var canBecomeMain: Bool { true }
+    // 待っている間はカーソルとキー入力を取り続けるので、Esc かクリックでいつでもやめられるようにする
+    override func cancelOperation(_ sender: Any?) { finish(1) }
+    override func keyDown(with event: NSEvent) { if event.keyCode == 53 { finish(1) } }
+    override func mouseDown(with event: NSEvent) { finish(1) }
 }
 let window = KeyWindow(contentRect: target.screen.frame, styleMask: [.borderless], backing: .buffered, defer: false, screen: target.screen)
 window.setFrame(target.screen.frame, display: true)
 window.backgroundColor = .black
 window.isReleasedWhenClosed = false
-let label = NSTextField(labelWithString: "ELF-MN1 の画面で \(process) の起動を待っています…")
+let label = NSTextField(labelWithString: "ELF-MN1 の画面で \(process) の起動を待っています…（Esc キーかクリックで中止）")
 label.textColor = .gray
 label.font = .systemFont(ofSize: 18)
 label.sizeToFit()

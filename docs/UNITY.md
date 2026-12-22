@@ -61,7 +61,9 @@ tools/install_unity_plugin.sh <Unity プロジェクトのフォルダ>
 | `Assets/MN1Bridge/Editor/MN1BridgeCLI.cs` | コマンドラインからビルドするための処理です |
 | `Assets/StreamingAssets/MN1Accessory.json` | MN1Bridge の設定ファイルです |
 
-シーンへの配置やコンポーネントの追加は必要ありません。`MN1AutoConnect` は最初のシーンを読み込んだあとに自分で GameObject を作成してシーンを切り替えても残り、`MN1EABridge.m` と `MN1UnityKeyboard.mm` はアプリの起動時に自動で組み込まれます。どのファイルも Mac 上で実行したときだけ動作し、iPhone・iPad では何もしません。
+シーンへの配置やコンポーネントの追加は必要ありません。`MN1AutoConnect` は最初のシーンを読み込んだあとに自分で GameObject を作成してシーンを切り替えても残り、`MN1EABridge.m` と `MN1UnityKeyboard.mm` はアプリの起動時に自動で組み込まれます。これらは Mac 上で実行したときだけ動作し、iPhone・iPad では何もしません。
+
+ただし、`MN1BridgeBuildProcessor.cs` が Info.plist に追加する `UIRequiresFullScreen` は、iOS 向けのすべてのビルドに入ります。iPad では、画面分割（Split View）などの対象から外れることがあります。iPad でも配布するアプリでは、必要に応じて Mac 用とビルドを分けてください。
 
 ### MN1Accessory.json
 
@@ -105,7 +107,7 @@ MN1Hub を使わずにコマンドラインから起動する場合は、次の�
    tools/run_unity_on_mac.sh <出力先のフォルダ>
    ```
 
-`tools/run_unity_on_mac.sh` は、アプリを署名付きでビルドし、Xcode で一度実行して Mac にインストールしたらすぐに停止し、インストールされたアプリを `open` コマンドで起動します。起動すると、立体映像が ELF-MN1 の画面に、アプリのウィンドウがメインディスプレイに表示され、ELF-MN1 に自動で接続します。同じビルドをもう一度起動するためのコマンドは、スクリプトの最後に表示されます。
+`tools/run_unity_on_mac.sh` は、MN1Hub の「再インストール」と同じ処理で、Xcode にアプリをビルドさせて一度実行し、Mac にインストールしたらすぐに停止します。続けて、インストールされたアプリを `open` コマンドで起動します。Xcode プロジェクトに開発チームが設定されている必要があります。新しい開発用の証明書が作成されるおそれがあるときは、ビルドを始める前に確認します（[HUB.md](HUB.md) の「署名の有効期限」）。起動すると、立体映像が ELF-MN1 の画面に、アプリのウィンドウがメインディスプレイに表示され、ELF-MN1 に自動で接続します。同じビルドをもう一度起動するためのコマンドは、スクリプトの最後に表示されます。
 
 > [!IMPORTANT]
 > Mac の画面がロックされていると、ELF-MN1 をディスプレイとして使えないため起動できません。ロックを解除してから実行してください。
@@ -125,7 +127,7 @@ TEAM=XXXXXXXXXX BUNDLE_ID=com.example.myapp tools/unity_ios.sh build ~/UnityProj
 tools/run_unity_on_mac.sh ~/UnityProjects/MyApp-iOS
 ```
 
-`build` は、Player Settings の Target Device を「iPhone + iPad」に、対象の iOS バージョンを 26.5 に設定してからビルドします。`tools/unity_ios.sh` で使える環境変数は次のとおりです。
+`build` は、Player Settings の Target Device を「iPhone + iPad」に、対象の iOS バージョンを 26.5 に設定してからビルドします。`TEAM`、`BUNDLE_ID`、`PRODUCT_NAME` を指定したときは、その値も Player Settings に設定します。これらの設定は Unity プロジェクトに残ります。`tools/unity_ios.sh` で使える環境変数は次のとおりです。
 
 | 環境変数 | 内容 |
 |---|---|

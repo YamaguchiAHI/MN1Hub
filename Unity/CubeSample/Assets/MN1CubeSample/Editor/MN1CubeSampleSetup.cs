@@ -29,6 +29,10 @@ namespace MN1CubeSample.Editor
                 return;
             }
 
+            // メニューから実行したときは、前に作ったシーンを上書きしてよいかを確かめる
+            if (!Application.isBatchMode && System.IO.File.Exists(ScenePath) &&
+                !EditorUtility.DisplayDialog("MN1CubeSample", ScenePath + " と素材を作り直します。変更した内容は失われます。", "作り直す", "キャンセル")) return;
+
             // メニューから実行したときは、開いているシーンの保存を先に確かめる（新しいシーンに替えるので、保存していない変更が消える）
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);

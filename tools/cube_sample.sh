@@ -13,8 +13,22 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 PROJECT="${1:?使い方: tools/cube_sample.sh <Unity のプロジェクトを作る場所> <書き出し先>}"
 OUT="${2:?書き出し先を指定してください}"
+# サンプルと関係の無いプロジェクトには入れない（アプリの名前やバンドル ID、入力の設定も変えるため）
+if [ -d "$PROJECT/ProjectSettings" ] && [ ! -d "$PROJECT/Assets/MN1CubeSample" ]; then
+    echo "エラー: $PROJECT は既にある別のプロジェクトです。サンプルは新しい場所に作ってください（設定を書き換えるため）" >&2
+    exit 1
+fi
+# 途中で失敗しても、同じ場所でやり直せるように、ここで新しく作ったプロジェクトには印（サンプルのフォルダ）を付ける
+[ -d "$PROJECT/ProjectSettings" ] || trap '[ ! -d "$PROJECT/ProjectSettings" ] || mkdir -p "$PROJECT/Assets/MN1CubeSample"' EXIT
 tools/unity_ios.sh create "$PROJECT"
 mkdir -p "$PROJECT/Assets"
+# 前に作ったサンプルは、書き換えられているかもしれないので、作り直す前に、プロジェクトの中（Assets の外）へ写しを残す
+if [ -n "$(ls -A "$PROJECT/Assets/MN1CubeSample" 2>/dev/null)" ]; then
+    backup="$PROJECT/MN1CubeSample-backup/$(date +%Y%m%d-%H%M%S)"
+    mkdir -p "$backup"
+    cp -R "$PROJECT/Assets/MN1CubeSample" "$backup/"
+    echo "前のサンプルの写しを残しました: $backup/MN1CubeSample"
+fi
 rm -rf "$PROJECT/Assets/MN1CubeSample/Scripts" "$PROJECT/Assets/MN1CubeSample/Editor"
 mkdir -p "$PROJECT/Assets/MN1CubeSample"
 cp -R Unity/CubeSample/Assets/MN1CubeSample/Scripts Unity/CubeSample/Assets/MN1CubeSample/Editor "$PROJECT/Assets/MN1CubeSample/"

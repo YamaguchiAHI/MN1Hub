@@ -58,7 +58,8 @@ n=$(grep -c 'SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES' "$PBX")
 apply > /dev/null 2>&1
 [ "$n" -ge 1 ] && [ "$(grep -c 'SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = YES' "$PBX")" = "$n" ] && pass "3 回当てても数が変わらない" || fail "当てるたびに増える"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
-if xcodebuild -list -project "$P/Unity-iPhone.xcodeproj" > "$W/list.log" 2>&1; then
+# 場所を指定しないと、実行のたびに ~/Library/Developer/Xcode/DerivedData に空のフォルダが増える（指定には -scheme が要る）
+if xcodebuild -list -scheme Unity-iPhone -derivedDataPath "$W/DerivedData" -project "$P/Unity-iPhone.xcodeproj" > "$W/list.log" 2>&1; then
     grep -q 'Unity-iPhone' "$W/list.log" && pass "Xcode が書き換えた後のプロジェクトを読める（xcodebuild -list）" || fail "xcodebuild -list にターゲットが出ない"
 else
     fail "Xcode が書き換えた後のプロジェクトを読めない"; sed 's/^/    /' "$W/list.log" | head

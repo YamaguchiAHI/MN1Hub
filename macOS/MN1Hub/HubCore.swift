@@ -6,7 +6,7 @@ import Foundation
 // 登録できるアプリは 2 種類。
 //   - xcodeProject：Unity などが書き出した Xcode プロジェクト。Xcode に一度実行させて入れる。
 //     入った場所は、Xcode の DerivedData の中の …/.XCInstall/<名前>.app（外側の入れ物）で、ここを open すると起動する。
-//     署名（無料の Apple ID なら 7 日で切れる）の入れ直しもハブがする。
+//     署名（無料の Apple ID なら 7 日で切れる）の期限が来たら、同じ方法で入れ直す。
 //   - installed：すでに Mac に入っている iOS アプリ（App Store などから入れたもの）。場所を覚えるだけ。
 // どちらも、アプリに差し替え部品（MN1Bridge）が入っていないと ELF-MN1 にはつながらない。
 
@@ -32,6 +32,7 @@ struct HubRow: Identifiable, Equatable {
     var expiry: Date?
     var busy: String?          // 「インストールしています…」など
     var cancellable = false    // 進行中の処理を中止できるか（インストール中だけ）
+    var notice: String?        // 利用者に知らせること（期限が近い、自動の再インストールを見送った理由）
     var id: UUID { app.id }
 }
 
@@ -83,7 +84,8 @@ enum HubStore {
 
     static func load() -> [HubApp] {
         guard let data = try? Data(contentsOf: file) else {
-            lostOnLoad = false
+            // ファイルはあるのに読めないとき（アクセス権など）は、空の一覧で上書きしないよう覚えておく
+            lostOnLoad = FileManager.default.fileExists(atPath: file.path)
             return []
         }
         let result = decode(data)
@@ -96,7 +98,9 @@ enum HubStore {
         loaded.filter { app in !current.contains { $0.id == app.id || $0.path == app.path } }
     }
 
-    static func save(_ apps: [HubApp]) {
+    /// 保存できたら true。
+    @discardableResult
+    static func save(_ apps: [HubApp]) -> Bool {
         let fm = FileManager.default
         // 一覧にはアプリの場所（ホームフォルダの下のパス）が入るので、ほかのユーザーからは読めないようにする
         try? fm.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
@@ -105,14 +109,37 @@ enum HubStore {
             let stamp = DateFormatter()
             stamp.dateFormat = "yyyyMMdd-HHmmss"
             let copy = directory.appendingPathComponent("apps.json.unreadable-\(stamp.string(from: Date()))")
-            try? fm.copyItem(at: file, to: copy)
+            guard (try? fm.copyItem(at: file, to: copy)) != nil else { return false }   // 写しを残せないなら、上書きしない
             try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: copy.path)
             lostOnLoad = false
         }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-        guard let data = try? encoder.encode(apps), (try? data.write(to: file, options: .atomic)) != nil else { return }
+        guard let data = try? encoder.encode(apps), (try? data.write(to: file, options: .atomic)) != nil else { return false }
         try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
+        return true
+    }
+}
+
+/// 設定（settings.json）。読めないときは初期状態に戻す。
+struct HubSettings: Codable, Equatable {
+    /// 期限の近いアプリを自動で再インストールするか。利用者が注意を読んでオンにしたときだけ true になる。
+    var automaticReinstall = false
+
+    static var file: URL { HubStore.directory.appendingPathComponent("settings.json") }
+
+    static func load() -> HubSettings {
+        (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(HubSettings.self, from: $0) } ?? HubSettings()
+    }
+
+    /// 保存できたら true。
+    @discardableResult
+    func save() -> Bool {
+        let fm = FileManager.default
+        try? fm.createDirectory(at: HubStore.directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        guard let data = try? JSONEncoder().encode(self), (try? data.write(to: Self.file, options: .atomic)) != nil else { return false }
+        try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: Self.file.path)
+        return true
     }
 }
 
@@ -352,6 +379,10 @@ enum HubInstall {
                 while process.isRunning {
                     if cancel?.isCancelled == true || deadline.map({ Date() >= $0 }) == true {
                         process.terminate()
+                        // 終了の合図を無視する相手を、いつまでも待たない
+                        let limit = Date().addingTimeInterval(5)
+                        while process.isRunning, Date() < limit { usleep(100_000) }
+                        if process.isRunning { kill(process.processIdentifier, SIGKILL) }
                         break
                     }
                     usleep(100_000)
@@ -383,13 +414,25 @@ enum HubProcess {
 }
 
 enum HubScreens {
-    /// ELF-MN1 の画面：メインディスプレイでない、3840×2160 画素の画面。名前に「SR Display」があれば優先。
-    static func target() -> NSScreen? {
+    struct Target {
+        let screen: NSScreen
+        /// 名前から、ELF-MN1 と確かめられたか。false は、解像度だけが同じ画面（ふつうの 4K モニターかもしれない）。
+        let confirmed: Bool
+    }
+
+    /// 名前で見分ける。EDID の製造元（Sony）だけでは、Sony のテレビやモニターと区別できない。
+    static func isMN1(name: String) -> Bool {
+        ["SR Display", "ELF-MN"].contains { name.localizedCaseInsensitiveContains($0) }
+    }
+
+    /// ELF-MN1 の画面：メインディスプレイでない、3840×2160 画素の画面。ELF-MN1 と確かめられたものを優先する。
+    static func target() -> Target? {
         let candidates = NSScreen.screens.dropFirst().filter { screen in
             let size = screen.convertRectToBacking(screen.frame).size
             return Int(size.width.rounded()) == 3840 && Int(size.height.rounded()) == 2160
         }
-        return candidates.first { $0.localizedName.localizedCaseInsensitiveContains("SR Display") } ?? candidates.first
+        let known = candidates.first { isMN1(name: $0.localizedName) }
+        return (known ?? candidates.first).map { Target(screen: $0, confirmed: known != nil) }
     }
 
     static var isLocked: Bool {

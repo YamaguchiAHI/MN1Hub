@@ -17,6 +17,15 @@ fail() { echo "  ✗ $1"; ng=$((ng + 1)); }
 out=$("$H" --check 2>&1); rc=$?
 [ $rc = 0 ] && echo "$out" | grep -q '登録済みのアプリ：0 個' && pass "登録が無いとき、0 個と表示する" || fail "--check の表示が違う（$rc）"
 
+# 自動の再インストール：初期状態はオフ。利用者がオンにした設定だけを読む
+echo "$out" | grep -q '自動の再インストール：オフ' && pass "自動の再インストールは、初期状態でオフ" || fail "自動の再インストールが、初期状態でオフでない"
+mkdir -p "$MN1HUB_DIR"
+echo '{"automaticReinstall":true}' > "$MN1HUB_DIR/settings.json"
+"$H" --check 2>&1 | grep -q '自動の再インストール：オン' && pass "オンにした設定を読む" || fail "オンにした設定を読めない"
+echo '{"automaticReinstall":' > "$MN1HUB_DIR/settings.json"
+"$H" --check 2>&1 | grep -q '自動の再インストール：オフ' && pass "設定のファイルが壊れていたら、オフにする" || fail "壊れた設定でオンになる"
+rm "$MN1HUB_DIR/settings.json"
+
 # Xcode プロジェクトのフォルダ（中身は空の .xcodeproj）
 mkdir -p "$W/Game-iOS/Unity-iPhone.xcodeproj"
 "$H" --add "$W/Game-iOS" > /dev/null 2>&1 && pass "Xcode プロジェクトのフォルダを登録できる" || fail "フォルダを登録できない"
@@ -125,6 +134,38 @@ mkdir -p "$W/Third-iOS/Unity-iPhone.xcodeproj"
 [ "$(grep -c '"name"' "$MN1HUB_DIR/apps.json")" = 3 ] && pass "そのあと登録しても、読めていた 2 件は残る（3 件）" || fail "登録で、読めていた行が失われた"
 ls "$MN1HUB_DIR"/apps.json.unreadable-* > /dev/null 2>&1 && grep -q futureKind "$MN1HUB_DIR"/apps.json.unreadable-* \
     && pass "読めなかった行のあるファイルは、上書きの前に写しを残す" || fail "読めなかった行の写しが残っていない"
+
+# ファイルはあるのに読めないとき（アクセス権など）：空の一覧で上書きしない。登録できなかったことを知らせる
+before=$(cat "$MN1HUB_DIR/apps.json")
+mkdir -p "$W/Fourth-iOS/Unity-iPhone.xcodeproj"
+chmod 000 "$MN1HUB_DIR/apps.json"
+"$H" --add "$W/Fourth-iOS" > /dev/null 2>&1; rc=$?
+chmod 600 "$MN1HUB_DIR/apps.json"
+[ "$(cat "$MN1HUB_DIR/apps.json")" = "$before" ] && pass "一覧のファイルを読めないとき、上書きしない" || fail "読めなかった一覧を上書きした"
+[ $rc != 0 ] && pass "一覧を保存できなければ、登録は失敗で終わる" || fail "保存できないのに、登録できたことになっている"
+
+# 画面なしのインストール（tools/run_unity_on_mac.sh 用）：証明書の心配があるときは、Xcode を動かさずに 3 で終わる
+mkdir -p "$W/Team-iOS/Unity-iPhone.xcodeproj"
+cat > "$W/Team-iOS/Unity-iPhone.xcodeproj/project.pbxproj" <<'PBX'
+{ archiveVersion = 1; objectVersion = 54; objects = {
+P = {isa = PBXProject; buildConfigurationList = LP; targets = (T);};
+LP = {isa = XCConfigurationList; buildConfigurations = ();};
+T = {isa = PBXNativeTarget; buildConfigurationList = LT; productType = "com.apple.product-type.application";};
+LT = {isa = XCConfigurationList; buildConfigurations = (C);};
+C = {isa = XCBuildConfiguration; name = Release; buildSettings = {DEVELOPMENT_TEAM = "ZZZZZ99999"; PRODUCT_BUNDLE_IDENTIFIER = "com.example.none";};};
+}; rootObject = P; }
+PBX
+err=$("$H" --install-project "$W/Team-iOS" 2>&1 > "$W/install.out"); rc=$?
+[ $rc = 3 ] && [ ! -s "$W/install.out" ] && pass "証明書が作られるおそれがあれば、--install-project は始めずに 3 で終わる" || fail "--install-project の終わり方が違う（$rc）"
+echo "$err" | grep -q '有効な開発用の証明書がありません' && ! echo "$err" | grep -q 'ビルドしてインストールします' \
+    && pass "理由を表示し、ビルドは始めない" || fail "理由が出ないか、ビルドを始めている"
+"$H" --install-project "$W/Empty" > /dev/null 2>&1; [ $? = 1 ] && pass "Xcode プロジェクトの無いフォルダは 1 で終わる" || fail "Xcode プロジェクトの無いフォルダを受け付けた"
+
+# キューブのサンプル：関係の無い Unity プロジェクトには入れない（設定を変えてしまうため）
+mkdir -p "$W/Mine/ProjectSettings"; echo 'activeInputHandler: 1' > "$W/Mine/ProjectSettings/ProjectSettings.asset"
+tools/cube_sample.sh "$W/Mine" "$W/Mine-iOS" > /dev/null 2>&1; rc=$?
+[ $rc = 1 ] && [ ! -d "$W/Mine/Assets" ] && grep -q 'activeInputHandler: 1' "$W/Mine/ProjectSettings/ProjectSettings.asset" \
+    && pass "既にある別の Unity プロジェクトには、サンプルを入れない" || fail "別の Unity プロジェクトを書き換えた（$rc）"
 
 echo "合格 $ok 件、不合格 $ng 件"
 [ $ng = 0 ]

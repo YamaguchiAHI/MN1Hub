@@ -888,9 +888,13 @@ static void MN1InstallFakeScreen(MN1Config *config) {
            !gRedirectEnabled ? @"移さない" : gTwoScreens ? @"ELF-MN1 の専用のウィンドウへ移す" : @"アプリのシーンへ移す");
 }
 
+static BOOL gPlacementEnabled;
+static void MN1ChooseTargetByName(void);
+
 /// 本体の有無に合わせて、仮想の画面を出し入れする（メインスレッド）。
 static void MN1SetFakeScreenConnected(BOOL connected, BOOL notify) {
     if (!gFakeScreen || gFakeScreenConnected == connected) return;
+    if (connected && gPlacementEnabled) MN1ChooseTargetByName();   // Unity が仮想の画面の大きさを読む前に決める
     gFakeScreenConnected = connected;
     if (!connected) {
         // 外れたら、移したウィンドウを隠す（止まった映像が手前に残らないように）。片付けはアプリに任せる
@@ -933,13 +937,48 @@ UIScreen *_Nullable MN1EABridgeFakeScreen(void) { return gFakeScreenConnected ? 
 // 止めるとき：MN1_SCREEN_PLACEMENT=off
 
 static uint32_t gTargetDisplayID;     // ELF-MN1 の CGDirectDisplayID（0＝見つからない）
-static BOOL gPlacementEnabled;
 
 static id MN1Msg(id obj, NSString *sel) { return ((id (*)(id, SEL))objc_msgSend)(obj, NSSelectorFromString(sel)); }
 static CGRect MN1RectMsg(id obj, NSString *sel) { return ((CGRect (*)(id, SEL))objc_msgSend)(obj, NSSelectorFromString(sel)); }
 
+/// ELF-MN1 と同じ画素数の画面（メイン以外）。ふつうは 1 つだけ。
+static struct { uint32_t displayID; CGFloat scale; } gCandidates[16];
+static int gCandidateCount;
+
+/// 同じ画素数の画面が 2 つ以上あるとき（ほかの 4K モニターがある、など）は、名前で ELF-MN1 を選び直す。
+/// 名前は AppKit に聞くので、+load では調べられない。メインスレッドで、最初に画面を使う前に 1 回だけ行う。
+static void MN1ChooseTargetByName(void) {
+    static BOOL done;
+    if (done || gCandidateCount < 2) return;
+    Class cls = NSClassFromString(@"NSScreen");
+    if (!cls || ![cls instancesRespondToSelector:NSSelectorFromString(@"localizedName")]) return;
+    done = YES;
+    for (id screen in (NSArray *)MN1Msg(cls, @"screens")) {
+        NSString *name = MN1Msg(screen, @"localizedName");
+        if ([name rangeOfString:@"SR Display" options:NSCaseInsensitiveSearch].location == NSNotFound
+            && [name rangeOfString:@"ELF-MN" options:NSCaseInsensitiveSearch].location == NSNotFound) continue;
+        uint32_t displayID = [MN1Msg(screen, @"deviceDescription")[@"NSScreenNumber"] unsignedIntValue];
+        for (int i = 0; i < gCandidateCount; i++) {
+            if (gCandidates[i].displayID != displayID) continue;
+            if (displayID != gTargetDisplayID) {
+                gTargetDisplayID = displayID;
+                gTargetScale = gCandidates[i].scale;
+                if (gTwoScreens && gTargetScale > 0) {
+                    CGSize pixels = CGSizeMake(gConfig.displayWidth, gConfig.displayHeight);
+                    MN1SetFakeGeometry((MN1ScreenGeometry){pixels, CGRectMake(0, 0, pixels.width / gTargetScale, pixels.height / gTargetScale),
+                                                           gTargetScale, gTargetScale});
+                }
+            }
+            MN1Log(@"画面選び：同じ画素数の画面が %d つあるので、名前で選びました：%@（画面 %u）", gCandidateCount, name, displayID);
+            return;
+        }
+    }
+    MN1Log(@"画面選び：同じ画素数の画面が %d つあり、名前では ELF-MN1 を見分けられません。画面 %u を使います", gCandidateCount, gTargetDisplayID);
+}
+
 static id _Nullable MN1TargetNSScreen(void) {
     if (!gTargetDisplayID) return nil;
+    MN1ChooseTargetByName();
     Class cls = NSClassFromString(@"NSScreen");
     for (id screen in (NSArray *)MN1Msg(cls, @"screens")) {
         NSDictionary *desc = MN1Msg(screen, @"deviceDescription");
@@ -981,10 +1020,14 @@ static void MN1PrepareMacPlacement(MN1Config *config) {
         CGRect b = bounds(ids[i]);
         MN1Log(@"画面選び：画面 %u%@ %zu×%zu 画素、%@", ids[i], ids[i] == mainDisplay ? @"（メイン）" : @"", w, h, NSStringFromCGRect(b));
         // メインディスプレイでない、ELF-MN1 と同じ画素数の画面を選ぶ
-        if (!gTargetDisplayID && ids[i] != mainDisplay && w == config.displayWidth && h == config.displayHeight) {
+        if (ids[i] != mainDisplay && w == config.displayWidth && h == config.displayHeight) {
+            CGFloat scale = b.size.width > 0 ? round((CGFloat)w / b.size.width) : 0;
+            gCandidates[gCandidateCount].displayID = ids[i];
+            gCandidates[gCandidateCount++].scale = scale;
+            if (gTargetDisplayID) continue;   // 2 つ目からは候補として覚えておき、あとで名前で選び直す
             gTargetDisplayID = ids[i];
             targetBounds = b;
-            if (b.size.width > 0) gTargetScale = round((CGFloat)w / b.size.width);
+            if (scale > 0) gTargetScale = scale;
         }
     }
     if (!gTargetDisplayID) {

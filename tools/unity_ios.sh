@@ -51,7 +51,8 @@ doctor)
     echo "Sony の unitypackage: $([ -f "$SRD_PACKAGE" ] && echo "あり（$SRD_PACKAGE）" || echo "無し（SRD_PACKAGE で指定）")"
     echo "Xcode: $(DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild -version 2>/dev/null | head -1 || echo 無し)"
     # My Mac で動かすには、開発用の署名が要る（Xcode → 設定 → Apple Accounts で Apple ID を足すと作られる。無料のアカウントでよい）
-    n=$(security find-identity -v -p codesigning 2>/dev/null | grep -c 'Apple Development' || true)
+    # find-identity -v は、取り消された証明書も「有効」に数えるので、印（CSSMERR_…）の付いたものを除く
+    n=$(security find-identity -v -p codesigning 2>/dev/null | grep 'Apple Development' | grep -vc 'CSSMERR_' || true)
     echo "開発用の署名: $([ "$n" -gt 0 ] && echo "あり（$n 個）" || echo "無し（Xcode → 設定 → Apple Accounts で Apple ID を足す。tools/run_unity_on_mac.sh に要る）")"
     lock=$(swift -e 'import CoreGraphics; print(((CGSessionCopyCurrentDictionary() as? [String: Any])?["CGSSessionScreenIsLocked"] as? Bool) == true)' 2>/dev/null || true)
     [ "$lock" = true ] && echo "画面: ロック中（Mac で iOS アプリを起動して確かめるのは、ロックを解いてから）"
@@ -90,7 +91,10 @@ create)
     fi
     # Sony のサンプルは UnityEngine.Input（古い入力）を使う。Unity 6 の URP テンプレートは Input System だけなので、
     # そのままだと毎フレーム InvalidOperationException が出る（2026-11-22）。Active Input Handling を Both（2）にする
-    sed -i '' 's/^  activeInputHandler: [01]$/  activeInputHandler: 2/' "$PROJECT/ProjectSettings/ProjectSettings.asset"
+    if grep -q '^  activeInputHandler: [01]$' "$PROJECT/ProjectSettings/ProjectSettings.asset"; then
+        sed -i '' 's/^  activeInputHandler: [01]$/  activeInputHandler: 2/' "$PROJECT/ProjectSettings/ProjectSettings.asset"
+        echo "Player Settings の Active Input Handling を Both に変えました（Sony のサンプルに必要）"
+    fi
     tools/install_unity_plugin.sh "$PROJECT"
     echo "できました：$PROJECT（次：tools/unity_ios.sh build $PROJECT <書き出し先>）"
     ;;

@@ -23,10 +23,14 @@ Unity アプリ（iOS ビルド、Mac 上で実行）──TCP 127.0.0.1:47231�
    - 動作を調べる目的で ELF-MN1 にコマンドを送らないでください。
    - 中継サーバーを経由せずにシリアルポートを開いて書き込まないでください。
    - 中継サーバーが、MN1Bridge を組み込んだアプリ以外からの接続を受け付けるようにする変更（`macOS/MN1Bridge/PeerCheck.swift`）をしないでください。
-3. コミットと push は利用者に依頼されたときだけ行ってください。
-4. 個人を特定できる情報をリポジトリに追加しないでください。対象は `MN1Accessory.local.json`（シリアル番号を含む）、Apple の開発チーム ID、ユーザー名を含むパス（`/Users/…`）です。
-5. ELF-MN1 をメインディスプレイに設定しないでください。ELF-MN1 の画面にほかのウィンドウを残さないでください。
-6. 作業の完了を報告する前に、6 章の方法で動作を確認してください。確認できなかった項目は確認できなかったと報告してください。
+3. 新しい証明書が作られるおそれのあるインストールを、利用者に確認せずに始めないでください。
+   - `tools/run_unity_on_mac.sh` が終了コード 3 で終わったら、表示された理由を利用者に伝えて、続けるかどうかの判断を求めてください。
+   - `--allow-new-certificate` は、利用者が続けると答えたときだけ付けてください。無料の Apple ID では、新しい証明書が作られると、前の証明書で署名したほかのアプリが開けなくなります。
+   - 署名付きのビルドに `xcodebuild` を使わないでください。理由は [docs/HUB.md](docs/HUB.md) の「証明書を使えるプログラム」にあります。
+4. コミットと push は利用者に依頼されたときだけ行ってください。
+5. 個人を特定できる情報をリポジトリに追加しないでください。対象は `MN1Accessory.local.json`（シリアル番号を含む）、Apple の開発チーム ID、ユーザー名を含むパス（`/Users/…`）です。
+6. ELF-MN1 をメインディスプレイに設定しないでください。ELF-MN1 の画面にほかのウィンドウを残さないでください。
+7. 作業の完了を報告する前に、6 章の方法で動作を確認してください。確認できなかった項目は確認できなかったと報告してください。
 
 ## 3. 利用者に依頼する操作
 
@@ -37,6 +41,7 @@ Unity アプリ（iOS ビルド、Mac 上で実行）──TCP 127.0.0.1:47231�
 | Xcode への Apple ID の登録 | Xcode の「設定」→「Apple Accounts」で追加する |
 | Unity アカウントへのサインインとライセンスの有効化 | `unity auth login`、`unity license activate` の順に実行する。ブラウザが開き、利用条件への同意を求められる |
 | Rosetta 2 のインストール | `softwareupdate --install-rosetta` を実行する。使用許諾への同意を求められる |
+| 新しい証明書を作ってよいかの判断 | 同じ Apple ID で署名したほかのアプリ（iPhone のアプリも含む）が開けなくなってもよいか |
 | macOS の許可ダイアログへの応答 | MN1Hub による Xcode の制御、画面収録など |
 | 画面ロックの解除 | ロック中は ELF-MN1 がディスプレイとして使えず、アプリの起動もスクリーンショットの取得もできない |
 | パスワードの入力 | すべての場面 |
@@ -46,7 +51,7 @@ Unity アプリ（iOS ビルド、Mac 上で実行）──TCP 127.0.0.1:47231�
 
 | パス | 内容 | 変更するときの注意 |
 |---|---|---|
-| `macOS/MN1Hub/` | MN1Hub（SwiftUI）。`HubCore.swift` は登録とインストール先の検索、`HubModel.swift` は中継、起動、再インストール、`HubApp.swift` は画面とコマンドライン引数 | |
+| `macOS/MN1Hub/` | MN1Hub（SwiftUI）。`HubCore.swift` は登録とインストール先の検索、`HubModel.swift` は中継、起動、再インストール、`HubRenewal.swift` と `HubSigning.swift` は自動の再インストールの判断と証明書の確認、`HubApp.swift` は画面とコマンドライン引数 | |
 | `macOS/MN1Bridge/` | 中継サーバー。MN1Hub に組み込まれる。単体のコマンド `mn1bridge` にもなる | `PeerCheck.swift`（接続相手の確認）は 2 章の 2 を参照 |
 | `macOS/MN1Front/` | `mn1front`。1 画面表示モードのときだけ使う | 通常は使わない |
 | `iOS/EABridge/` | MN1Bridge の本体（`MN1EABridge.m`、`.h`）と設定ファイル（`MN1Accessory.json`） | Unity 以外のアプリにも組み込めるように、Unity 内部の関数を呼び出さない |
@@ -67,7 +72,7 @@ tools/unity_ios.sh doctor             # Unity、サインイン、ライセン�
 tools/install_unity_plugin.sh <Unity プロジェクト>      # MN1Bridge を追加する（再実行すると最新の内容に更新される）
 TEAM=XXXXXXXXXX BUNDLE_ID=com.example.app tools/unity_ios.sh build <Unity プロジェクト> <出力先>   # iOS 向けにビルドしてチェックする
 tools/check_unity_xcode.sh <出力先>                      # ビルド結果のチェックだけを実行する
-TEAM=XXXXXXXXXX tools/run_unity_on_mac.sh <出力先>       # 署名付きでビルドし、Xcode でインストールして起動する
+tools/run_unity_on_mac.sh <出力先>                       # Xcode でビルドしてインストールし、起動する（新しい証明書が作られるおそれがあるときは、始めずに終了コード 3 で終わる）
 ```
 
 `tools/unity_ios.sh` の環境変数は [docs/UNITY.md](docs/UNITY.md) の「コマンドラインだけで行う方法」にあります。
@@ -126,7 +131,7 @@ zsh では `log` が組み込みコマンドのため、`/usr/bin/log` と指定
 | 症状 | 原因と対処 |
 |---|---|
 | 追加した `.m` や `.mm` が反映されない | ネイティブのソースファイルを追加した場合は、Unity でビルドし直す必要があります。Xcode でのビルドだけでは反映されません |
-| `open` で起動したアプリのパスが、あとで存在しなくなる | macOS は、起動のたびにアプリを一時的なパスにマウントします。起動には `…/DerivedData/<プロジェクト>/Build/Products/<構成>/.XCInstall/<アプリ名>.app` を使ってください。このパスは `<出力先>/build/mn1-wrapper.path` に記録されます |
+| `open` で起動したアプリのパスが、あとで存在しなくなる | macOS は、起動のたびにアプリを一時的なパスにマウントします。起動には `…/DerivedData/<プロジェクト>/Build/Products/<構成>/.XCInstall/<アプリ名>.app` を使ってください。このパスは `tools/run_unity_on_mac.sh` の実行時に表示されます。MN1Hub に登録したアプリなら `tools/mn1hub.sh --check` でも確認できます |
 | 手作業で作成したバンドルが起動しない | Gatekeeper が起動を止めています。インストールは Xcode で行ってください |
 | 映像が左上 4 分の 1 にしか表示されない | Unity 6000.3 は、ビューを受け取った時点の `drawableSize` で描画バッファーを確保します。MN1Bridge はその時点で `drawableSize` を設定しています。この処理の順序を変えないでください |
 | 映像が表示されない。オブジェクトが見えない | 立体表示する空間の大きさは、Transform ではなく `SRDViewSpaceScale` で決まります。Sony のサンプルでは 40 です |

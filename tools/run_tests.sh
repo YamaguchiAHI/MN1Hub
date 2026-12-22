@@ -9,7 +9,7 @@ status=0
 echo "### 中継アプリ"
 tests/bridge/run.sh | grep -E '^(✓|✗|  ✗|合格|  - )' || status=1
 echo "### 差し替え部品"
-tests/eabridge/run.sh 2>/dev/null | grep -E '^(==|  ✗|  （|合格)' || status=1
+tests/eabridge/run.sh 2>/dev/null | grep -E '^(==|  ✗|  （|合格)' || { echo "  ✗ 差し替え部品のテストが通らない（詳しくは tests/eabridge/run.sh）"; status=1; }
 echo "### Unity 用の部品（Unity 6000.3.27f1 のコンパイラと iOS の雛形。無ければ飛ばす）"
 tests/unitypost/run.sh | grep -E '^(✓|  ✗|合格|Unity)' || status=1
 if [ -n "${MN1_FRONT_TEST:-}" ]; then
@@ -19,8 +19,10 @@ if [ -n "${MN1_FRONT_TEST:-}" ]; then
 fi
 echo "### MN1Hub の土台（登録、入っている場所・差し替え部品の調べ方。画面なし）"
 tests/hub/run.sh | grep -E '^(✓|  ✗|合格)' || status=1
-echo "### MN1Hub の計算の部分（自動の入れ直しの判断、Xcode のビルドの置き場所の覚え書き）"
+echo "### MN1Hub の計算の部分（自動の再インストールの判断、署名の確認、Xcode のビルドの置き場所の覚え書き）"
 tests/hubcore/run.sh | grep -E '^(✓|✗|  ✗|合格|  - )' || status=1
+echo "### MN1Hub の再インストール（新しい証明書が作られそうなら、始めずに聞く。Xcode は動かさない）"
+tests/hubinstall/run.sh | grep -E '^(  ✗|合格)' || status=1
 echo "### Sony の SDK がリポジトリに入っていないこと"
 tests/nosdk/run.sh || status=1
 if [ -n "${MN1_SIMULATOR:-}" ]; then
